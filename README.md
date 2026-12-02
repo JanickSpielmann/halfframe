@@ -28,9 +28,9 @@ Eine Seite, auf der man einen Ordner mit Scans von Half Frame Filmen wählt und 
 
 ## Versionsnummer
 
-Unten rechts steht die Version als Link. Ein Klick öffnet das Änderungsprotokoll (auch direkt über `/#aenderungen`). Bei jeder Änderung an der Seite in `site/changelog.js` oben einen Eintrag mit Version, Datum und einem Satz ergänzen (neueste zuerst). Der erste Eintrag bestimmt die angezeigte Version, sonst muss nichts angepasst werden.
+Unten rechts steht die Version als Link. Ein Klick öffnet das Änderungsprotokoll (auch direkt über `/#aenderungen`). In dessen Kopfzeile steht die geladene Version. Beim Öffnen liest die Seite `changelog.js` frisch vom Server (`cache: 'no-store'`): Ist die oberste Version dort neuer, steht sie dabei und der Neu laden Knopf ist rot. Der Knopf leert den Cache Storage, aktualisiert Service Worker, holt Seite, `changelog.js`, `app.js` und `style.css` frisch und lädt neu. Die Prüfung liest die erste Zeile von `CHANGELOG` per Muster, das Format `const CHANGELOG = [ { version: '...'` in `site/changelog.js` darf sich deshalb nicht ändern. Bei jeder Änderung an der Seite in `site/changelog.js` oben einen Eintrag mit Version, Datum und einem Satz ergänzen (neueste zuerst). Der erste Eintrag bestimmt die angezeigte Version, sonst muss nichts angepasst werden.
 
-Zählung: Die erste Zahl steigt bei einer neuen Gestaltung (heute 2.x.x), sonst zählt die letzte Zahl hoch (2.0.1, 2.0.2, ...).
+Zählung: Die erste Zahl steigt bei einer neuen Gestaltung (heute 2.x.x), die mittlere bei einer neuen Funktion (2.6.0), die letzte bei kleinen Korrekturen (2.6.1, 2.6.2, ...).
 
 ## Update einspielen
 

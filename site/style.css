@@ -450,6 +450,22 @@ kbd {
 }
 .cl-head h2 { margin: 0; font-size: 1.4rem; letter-spacing: -.02em; }
 .cl-head form { margin: 0; }
+/* Kopfzeile des Änderungsprotokolls: Titel links, rechts Version, Neu laden und Schliessen.
+   Nur für #changelog, das Fenster «ZIP herunterladen» teilt sich .cl-head und bleibt unverändert. */
+#changelog .cl-head { flex-wrap: wrap; padding: 14px 16px; }
+.cl-act { display: flex; align-items: center; gap: 6px; }
+.cl-act form { display: flex; }
+.cl-act .state { margin-right: 12px; color: var(--muted); font-size: .88rem; }
+.ico {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer;
+}
+.ico:hover, .ico:focus-visible { color: var(--ink); background: var(--line); }
+.ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ico.new { color: var(--safe); }
+.ico[disabled] { cursor: default; }
+.ico.spin svg { animation: cl-spin .8s linear infinite; }
+@keyframes cl-spin { to { transform: rotate(360deg); } }
 .cl-list { padding: 8px 22px 22px; }
 .cl-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .cl-item:last-child { border-bottom: 0; }

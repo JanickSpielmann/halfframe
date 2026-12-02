@@ -218,7 +218,11 @@
 <dialog id="changelog" class="changelog" aria-labelledby="clTitle">
   <div class="cl-head">
     <h2 id="clTitle">Änderungsprotokoll</h2>
-    <form method="dialog"><button class="icon" aria-label="Schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="cl-act">
+      <span class="state" id="clState" role="status"></span>
+      <button class="ico" id="clReload" type="button" title="Neu laden und Cache leeren" aria-label="Neu laden und Cache leeren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></button>
+      <form method="dialog"><button class="ico" type="submit" title="Schliessen" aria-label="Schliessen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    </div>
   </div>
   <div id="clList" class="cl-list"></div>
 </dialog>

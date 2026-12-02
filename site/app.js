@@ -1286,7 +1286,49 @@ function initChangelog() {
     item.append(v, d, p);
     box.append(item);
   }
-  const open = () => { if (!dlg.open) dlg.showModal(); };
+  const stateEl = $('#clState');
+  const reloadBtn = $('#clReload');
+  const loaded = list[0].version;
+  let reloading = false;
+
+  // Zeigt die geladene Version und prüft, ob auf dem Server eine neuere liegt.
+  // Gelesen wird changelog.js (klein, ungehasht, wird bei jedem Update mit der Version ersetzt).
+  function checkVersion() {
+    stateEl.textContent = `Version: ${loaded}`;
+    stateEl.title = '';
+    fetch('changelog.js', { cache: 'no-store' }).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then((t) => {
+      const m = /const CHANGELOG = \[\s*\{\s*version:\s*'([^']+)'/.exec(t);
+      if (!m) throw new Error('keine Version');
+      if (reloading) return;
+      const neu = m[1] !== loaded;
+      stateEl.textContent = `Version: ${loaded}${neu ? `, neu: ${m[1]}` : ''}`;
+      stateEl.title = neu ? `Neuere Version ${m[1]} ist online` : 'Aktuelle Version';
+      reloadBtn.classList.toggle('new', neu);
+    }).catch(() => {
+      if (reloading) return;
+      stateEl.textContent = `Version: ${loaded}`;
+      stateEl.title = 'Prüfung nicht möglich';
+    });
+  }
+
+  // Cache Storage leeren, Service Worker nur aktualisieren (nicht abmelden), Dateien frisch holen, dann neu laden
+  function freshReload() {
+    const jobs = [];
+    reloading = true;
+    reloadBtn.disabled = true;
+    reloadBtn.classList.add('spin');
+    stateEl.textContent = 'Lade neu …';
+    if (window.caches) jobs.push(caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))));
+    if ('serviceWorker' in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then((rs) => Promise.all(rs.map((r) => r.update()))));
+    for (const u of [location.pathname + location.search, 'changelog.js', 'app.js', 'style.css']) jobs.push(fetch(u, { cache: 'reload' }));
+    Promise.all(jobs.map((j) => j.catch(() => { }))).then(() => location.reload());
+  }
+  reloadBtn.addEventListener('click', freshReload);
+
+  const open = () => { if (!dlg.open) { dlg.showModal(); checkVersion(); } };
   link.addEventListener('click', (e) => {
     e.preventDefault();
     history.replaceState(null, '', '#aenderungen');
