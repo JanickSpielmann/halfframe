@@ -4,6 +4,7 @@
    Der erste Eintrag bestimmt die Version unten auf der Seite.
    Zählung: Die erste Zahl steigt bei einer neuen Gestaltung, sonst zählt die letzte Zahl hoch. */
 const CHANGELOG = [
+  { version: '2.6.1', date: '02.12.2026', text: 'Im Fuss der Seite steht links neu «Betrieben mit Ökostrom in Winkel».' },
   { version: '2.6.0', date: '02.12.2026', text: 'Neue Kopfzeile im Änderungsprotokoll: Rechts steht die geladene Version, daneben ein Knopf zum Neu laden und ein x zum Schliessen. Beim Öffnen prüft die Seite, ob eine neuere Version online ist. Dann steht die neue Nummer dabei und der Neu laden Knopf ist rot. Ein Klick darauf leert den Zwischenspeicher und lädt die Seite frisch.' },
   { version: '2.5.0', date: '24.11.2026', text: 'Bilder weglassen mit einem x: Neben der Zahl 1 und 2 jedes Bildes sitzt ein x, in der Ansicht Scans, in der Ansicht Einzelbilder und in der Lupe. Das Bild wird abgedunkelt und kommt nicht ins ZIP. Mit dem Pfeil holst du es zurück. Das x neben dem Status einer Karte und der Knopf «Scan weglassen» in der Lupe lassen beide Bilder eines Scans weg. Die Nummern beim Umbenennen zählen nur die Bilder, die wirklich ins ZIP kommen.' },
   { version: '2.4.1', date: '23.11.2026', text: 'Ein Klick auf «ZIP herunterladen» öffnet ein Fenster mit den Einstellungen zum Speichern: Format, Qualität und Dateinamen. Erst dort startet der Download.' },
