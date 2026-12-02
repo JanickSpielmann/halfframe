@@ -4,6 +4,7 @@
    Der erste Eintrag bestimmt die Version unten auf der Seite.
    Zählung: Die erste Zahl steigt bei einer neuen Gestaltung, sonst zählt die letzte Zahl hoch. */
 const CHANGELOG = [
+  { version: '2.6.3', date: '02.12.2026', text: 'Im Fuss der Seite steht links neu ein Link auf GitHub.' },
   { version: '2.6.2', date: '02.12.2026', text: 'Im Fuss der Seite steht links neu «Betrieben im Winkel mit Ökostrom und eigener Solaranlage».' },
   { version: '2.6.1', date: '02.12.2026', text: 'Im Fuss der Seite steht links neu «Betrieben mit Ökostrom in Winkel».' },
   { version: '2.6.0', date: '02.12.2026', text: 'Neue Kopfzeile im Änderungsprotokoll: Rechts steht die geladene Version, daneben ein Knopf zum Neu laden und ein x zum Schliessen. Beim Öffnen prüft die Seite, ob eine neuere Version online ist. Dann steht die neue Nummer dabei und der Neu laden Knopf ist rot. Ein Klick darauf leert den Zwischenspeicher und lädt die Seite frisch.' },

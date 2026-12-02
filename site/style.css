@@ -436,6 +436,8 @@ kbd {
 .ex-foot form { margin: 0; }
 .version { color: inherit; font-family: var(--mono); text-decoration: underline dotted; text-underline-offset: 3px; }
 .version:hover, .version:focus-visible { color: var(--ink); }
+.srclink { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.srclink:hover, .srclink:focus-visible { color: var(--ink); }
 
 .changelog {
   width: min(640px, calc(100% - 32px)); max-height: 85vh; padding: 0; overflow: auto;
